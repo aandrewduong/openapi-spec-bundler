@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Example API
+  description: A simple example API for demonstrating spec bundling
+  version: 1.0.0
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /users/{userId}:
+    get:
+      summary: Get user by ID
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/User.yaml'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/Error.yaml'
+components:
+  schemas:
+    User:
+      $ref: './schemas/User.yaml'
+    Error:
+      $ref: './schemas/Error.yaml'
+
